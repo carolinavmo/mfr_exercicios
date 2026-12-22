@@ -33,15 +33,9 @@
     <script src="script.js"></script>
 
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSKP26C0H6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-PSKP26C0H6');
-</script>
+<!-- Publicidade, consentimento e estatística: ver ads.js -->
+<script src="ads.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3741285037375189" crossorigin="anonymous"></script>
 
     
   </head>
@@ -219,8 +213,11 @@
 
     </div>
 
-    <div class="bg-zinc-900 h-24 flex justify-center items-center text-neutral-400 text-center text-xs">
+    <div class="ad-space bg-neutral-100" hidden></div>
+
+    <div class="bg-zinc-900 h-24 flex flex-col justify-center items-center text-neutral-400 text-center text-xs">
       <p>Todos os direitos reservados.</p>
+      <p class="site-links"><a href="privacidade.html">Privacidade e cookies</a> <button type="button" data-cookie-settings hidden>Definições de cookies</button></p>
     </div>
 
     <script src="ombro.js"></script>
