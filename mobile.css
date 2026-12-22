@@ -1,0 +1,58 @@
+/* Ajustes para ecrãs estreitos: página inicial e páginas *_index.html.
+ * Só regras dentro de @media: no computador nada muda.
+ * O "body" antes de cada seletor é preciso para prevalecer sobre as classes do Tailwind. */
+
+/* ── Página inicial: grelhas de botões (até tablet) e menu das áreas ── */
+@media (max-width: 1023px) {
+  body .grid.px-72 {
+    grid-template-columns: repeat(auto-fit, minmax(max(140px, 30%), 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(104px, auto);
+    gap: 14px;
+    padding: 0 20px 56px;
+  }
+  body .grid.px-72 > div {
+    min-width: 0;
+    min-height: 104px !important; /* algumas têm 150px no próprio HTML */
+    height: auto;
+    font-size: 16px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  /* o botão inteiro é clicável, não só o texto */
+  body .grid.px-72 > div > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+  }
+  /* quadrados sem destino ("" e "-") só servem para alinhar a grelha no computador */
+  body .grid.px-72 > div:has(> a[href="#"]) { display: none; }
+  body .grid.px-72 > div:has(> a[href="coluna_index.html"]) { grid-column: 1 / -1; }
+
+  /* ── Páginas das áreas: menu em cima, conteúdo a toda a largura ── */
+  body div:has(> #sidenav) { flex-direction: column; }
+  body #sidenav, body #sidenav + div { width: 100%; }
+  body #sidenav { min-height: 0; }
+  body #sidenav h5 { font-size: 16px; padding: 10px 16px; }
+  body #sidenav ul { display: flex; flex-wrap: wrap; margin: 0; padding: 4px 8px; }
+  body #sidenav li { padding: 0; }
+  body #sidenav li a { display: block; padding: 11px 12px; }
+}
+
+@media (max-width: 767px) {
+  body h1.text-5xl { font-size: 28px; line-height: 1.25; padding: 0 20px 28px; }
+  body .pt-40, body .pt-20 { padding-top: 48px; }
+  body .py-32 { padding-top: 48px; padding-bottom: 48px; }
+  body .h-14.py-20 { height: auto; padding: 32px 20px; }
+
+  body .text-7xl, body .h-60 + div .text-5xl { font-size: 36px; line-height: 1.2; text-align: center; padding: 0 16px; }
+  body img.h-60 { height: 150px; }
+  body .px-20.pt-10 { padding: 8px 16px 0; }
+  body .mb-60 { margin-top: 0; margin-bottom: 32px; font-size: 17px; line-height: 1.4; }
+  body .mt-20.text-3xl { margin-top: 32px; margin-bottom: 16px; padding-left: 0; font-size: 21px; line-height: 1.3; }
+  body .bg-slate-200 a { display: block; padding-top: 10px; padding-bottom: 10px; }
+  body nav a.px-6 { flex: none; padding: 10px 16px; }
+  body nav .flex-wrap:has(> a.px-6) { flex-wrap: nowrap; gap: 12px; padding: 0 16px; }
+}
