@@ -7,6 +7,8 @@
  * Para ligar os anúncios: criar um bloco "Display" no AdSense e copiar o número
  * de data-ad-slot para AD_SLOT. Enquanto estiver vazio, não aparece nenhum espaço.
  * Para ver onde ficam os espaços sem anúncios reais: abrir a página com ?anuncios=ver
+ *
+ * Ao alterar este ficheiro, aumentar o número em "ads.js?v=…" nas páginas (a Cloudflare guarda-o 4 horas).
  */
 (function () {
   'use strict';
@@ -66,6 +68,7 @@
   css.textContent =
     '.ad-space{padding:32px 16px;text-align:center}' +
     '.ad-space[hidden]{display:none}' +
+    '.ad-space.ad-inline{padding:0;margin:48px 0 0}' +
     '.ad-space small{display:block;margin-bottom:8px;font-size:12px;color:#525252}' +
     '.ad-space.on-dark small{color:#d4d4d4}' +
     '.ad-space ins,.ad-space .ad-sample{display:block;width:100%;max-width:970px;min-height:100px;margin:0 auto}' +
