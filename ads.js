@@ -12,7 +12,7 @@
   'use strict';
 
   var AD_CLIENT = 'ca-pub-3741285037375189';
-  var AD_SLOT = '';
+  var AD_SLOT = '6852841936'; // bloco "MFR - páginas"
   var GA_ID = 'G-PSKP26C0H6';
 
   // ── Consentimento: tudo recusado até o visitante escolher na mensagem do Google ──
@@ -82,6 +82,9 @@
     else fn();
   }
 
+  // Fora do site publicado (testes no computador) pedem-se só anúncios de teste
+  var TEST = !/(^|\.)mfr-exercicios\.com$/.test(location.hostname);
+
   whenReady(function () {
     var sample = /[?&]anuncios=ver\b/.test(location.search);
     if (!AD_SLOT && !sample) return;
@@ -89,7 +92,7 @@
       box.innerHTML = '<small>Publicidade</small>' + (sample
         ? '<div class="ad-sample">Espaço do anúncio</div>'
         : '<ins class="adsbygoogle" data-ad-client="' + AD_CLIENT + '" data-ad-slot="' + AD_SLOT +
-          '" data-ad-format="horizontal" data-full-width-responsive="false"></ins>');
+          '" data-ad-format="horizontal" data-full-width-responsive="false"' + (TEST ? ' data-adtest="on"' : '') + '></ins>');
       box.hidden = false;
       if (!sample) (window.adsbygoogle = window.adsbygoogle || []).push({});
     });
